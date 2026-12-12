@@ -135,6 +135,6 @@ Snapshot tests compare screens pixel by pixel. Regenerate them only for an inten
 
 - Code and example music: [MIT](LICENSE).
 - Font: **ChiKareGo2** by Giles Booth, via [BitFontMaker2](https://www.pentacom.jp/pentacom/bitfontmaker2/gallery/?id=3780), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Used unmodified.
-- Designs: [UI in Figma](https://www.figma.com/design/AuiJrTFdQvQkiKU37MxMKF/printed-ipod-ui?node-id=0-1), after the [iPod Classic](https://music.apple.com/us/ipod).
+- Designs: [UI in Figma](https://www.figma.com/design/MkvuKUqWgR70zLcKvGksxP/ipod-ui-screens?node-id=0-1&t=IfzdKgq1Kiy8HWmV-1), after the [iPod Classic](https://music.apple.com/us/ipod).
 
 This is an independent art project, not affiliated with or endorsed by Apple. iPod is a trademark of Apple Inc.
