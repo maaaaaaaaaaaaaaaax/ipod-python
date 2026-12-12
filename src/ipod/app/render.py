@@ -13,7 +13,7 @@ from ipod.ui.covers import cover, placeholder
 from ipod.ui.screens import Row
 from ipod.ui.theme import COVER_SIDE_COUNT, NOW_PLAYING_TITLE
 
-ABOUT_LINES = ("iPod Classic OS", "by maaaaaaaaaaaaaaaax", "", "Font: ChiKareGo2", "by Giles Booth")
+ABOUT_LINES = ("iPod Classic OS by", "maaaaaaaaaaaaaaaax", "", "Font: ChiKareGo2", "by Giles Booth")
 
 TITLES = {
     "songs": "Songs",
