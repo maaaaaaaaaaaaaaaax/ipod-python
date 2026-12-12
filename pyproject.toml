@@ -1,0 +1,90 @@
+[project]
+name = "python-ipod-classic-os"
+version = "0.1.0"
+description = "An iPod Classic interface in Python, built to be extended"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "mutagen>=1.47",
+    "pillow>=11.0",
+    "pygame>=2.6",
+]
+
+[project.scripts]
+ipod = "ipod.__main__:main"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.1",
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "ty>=0.0.1a1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ipod"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+include = ["src/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "ERA", "C4", "PT", "ANN", "ARG", "TC", "PL"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "ARG002"]
+
+[tool.ruff.lint.pylint]
+max-args = 6
+max-returns = 7
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.importlinter]
+root_package = "ipod"
+
+[[tool.importlinter.contracts]]
+name = "input, player, ui and display are independent"
+type = "independence"
+modules = [
+    "ipod.input",
+    "ipod.player",
+    "ipod.ui",
+    "ipod.display",
+]
+
+[[tool.importlinter.contracts]]
+name = "sim is only used by the entry point"
+type = "forbidden"
+source_modules = [
+    "ipod.input",
+    "ipod.player",
+    "ipod.ui",
+    "ipod.display",
+    "ipod.app",
+]
+forbidden_modules = ["ipod.sim"]
+
+[[tool.importlinter.contracts]]
+name = "state and reducer stay pure"
+type = "forbidden"
+source_modules = [
+    "ipod.app.state",
+    "ipod.app.reducer",
+]
+forbidden_modules = [
+    "ipod.player",
+    "ipod.ui",
+    "ipod.display",
+]
