@@ -3,7 +3,7 @@
 Inspired by the iPod Classic menu system and Cover Flow, rebuilt in Python: 160x128 pixels, 1-bit, running on your desktop or a Raspberry Pi.
 
 ![Home screen](tests/ui/snapshots/frame_home.png)
-![Cover flow](tests/ui/snapshots/cover_flow.png)
+![Cover flow](tests/ui/snapshots/cover_flow_middle.png)
 
 This is a **building box**, not a finished product. You can run it, but you will probably extend it. The core gives you the interface, the library and playback.
 
