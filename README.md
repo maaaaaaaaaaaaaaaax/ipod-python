@@ -1,8 +1,8 @@
 # Python iPod Classic OS
 
-The iPod Classic menu system and Cover Flow, rebuilt in Python: 160x128 pixels, 1-bit, running on your desktop or a Raspberry Pi.
+Inspired by the iPod Classic menu system and Cover Flow, rebuilt in Python: 160x128 pixels, 1-bit, running on your desktop or a Raspberry Pi.
 
-It is a **building box**, not a finished product. The core gives you the interface, the library and playback. You plug in your own buttons, your own screen and your own screens.
+This is a **building box**, not a finished product. You can run it, but you will probably extend it. The core gives you the interface, the library and playback.
 
 | Block | What it is | Swap or extend it with |
 | --- | --- | --- |
@@ -44,27 +44,6 @@ Point `--music` at a folder of mp3s. Title, artist, album, track number and embe
 Playlists are `.m3u` files in a `playlists/` folder inside the music folder, with paths relative to the playlist file.
 
 `music/` holds four short example tracks made for this project.
-
-## Raspberry Pi
-
-Meant to run on a Pi Zero 2 W with an HDMI screen and a keyboard. **It has not been tested on a Pi Zero yet.**
-
-```sh
-uv sync
-just run --fullscreen
-```
-
-- The Pi Zero has no headphone jack: use HDMI, a USB sound card or an I2S DAC. Without any audio device, run with `SDL_AUDIODRIVER=dummy`.
-- Without a desktop, if pygame from PyPI cannot open the screen, use the Raspberry Pi OS build instead:
-
-  ```sh
-  sudo apt install python3-pygame python3-pil python3-mutagen
-  uv venv --system-site-packages --python /usr/bin/python3
-  uv pip install --no-deps -e .
-  uv run --no-sync python -m ipod --fullscreen
-  ```
-
-  This needs Raspberry Pi OS Trixie or newer (Python 3.13).
 
 ## How it works
 
